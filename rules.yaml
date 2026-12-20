@@ -8,7 +8,7 @@ reject:
 
 # 需要走代理的规则前缀 (不含目标策略组)
 proxy:
-  - GEOSITE,microsoft-dev
+  # - GEOSITE,microsoft-dev
   - DOMAIN-SUFFIX,unjs.io
   - DOMAIN-SUFFIX,ghostery.com
   - DOMAIN-SUFFIX,fluentvalidation.net

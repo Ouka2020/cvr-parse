@@ -1,4 +1,8 @@
 {
   "Codegeex.RepoIndex": true,
-  "Codegeex.CommitMessageStyle": "ConventionalCommits"
+  "Codegeex.CommitMessageStyle": "ConventionalCommits",
+  "cSpell.words": [
+    "tsrs",
+    "vless"
+  ]
 }

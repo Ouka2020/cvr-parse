@@ -41,9 +41,9 @@ function main(config: ClashMeta.Configuration, profileName: string): ClashMeta.C
   delete config["global-client-fingerprint"];
 
   if (config.proxies) {
-    // hysteria2 节点不参与分流，同时剔除展示流量/到期信息的伪节点
+    // 只保留 vless 节点参与分流，同时剔除展示流量/到期信息的伪节点
     config.proxies = config.proxies.filter(
-      (proxy) => proxy.type !== "hysteria2" && !INFO_PROXY_NAME_PATTERN.test(proxy.name),
+      (proxy) => proxy.type === "vless" && !INFO_PROXY_NAME_PATTERN.test(proxy.name),
     );
   }
 
