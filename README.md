@@ -82,7 +82,7 @@ pnpm build
 
 ## 开发说明
 
-- 规则清单在 `rules.yaml` 中维护（`reject` 与 `proxy`），`runner.ts` 启动时校验 proxy 前缀唯一性，重复直接终止执行；构建期由 `unplugin-yaml` 内联进产物，开发期由 `startup.ts` 注册的 Node 加载钩子解析
+- 规则清单在 `rules.yaml` 中维护（`reject` 与 `proxy`），`startup.ts` 执行 `run` 前校验规则格式、类型与前缀唯一性（含 reject 与 proxy 之间），异常直接终止执行；构建期由 `unplugin-yaml` 内联进产物，开发期由 `startup.ts` 注册的 Node 加载钩子解析
 - GEOSITE 分组来自 v2fly/domain-list-community：文件名即分组名，文件存在即分组可用，规则引用的分组缺失时警告并退出；删除该目录可重新克隆
 - GEOIP 分组来自 Loyalsoldier/geoip 的 release 分支：`text` 目录内 `<分组>.txt` 存在即分组可用，规则引用的分组缺失时警告并退出；删除该目录可重新克隆
 - 规则文件支持 `full:`、`domain:`（省略前缀同此）、`keyword:`、`regexp:` 与 `include:`，`include:` 可附带 `@attribute` / `@-attribute` 做条目筛选；`ext:` 引用外部数据源，无法在本地展开，会被忽略

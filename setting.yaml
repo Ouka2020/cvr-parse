@@ -28,6 +28,7 @@ test-domains:
   - www.baidu.com
   - google.com
   - spotxchange.com
+  - npmjs.com
 
 # 规则类型，需与 verge-parse.ts 中书写的规则一致
 rule-types:

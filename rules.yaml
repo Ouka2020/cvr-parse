@@ -1,6 +1,6 @@
 # 内置规则清单
 #
-# startup.ts 启动时校验 proxy 前缀唯一性，出现重复直接终止执行
+# startup.ts 执行 run 前校验规则格式、类型与前缀唯一性 (含 reject 与 proxy 之间)，异常直接终止执行
 
 # 固定走 REJECT 的规则前缀 (不含目标策略组)
 reject:
@@ -8,7 +8,6 @@ reject:
 
 # 需要走代理的规则前缀 (不含目标策略组)
 proxy:
-  # - GEOSITE,microsoft-dev
   - DOMAIN-SUFFIX,unjs.io
   - DOMAIN-SUFFIX,ghostery.com
   - DOMAIN-SUFFIX,fluentvalidation.net
@@ -23,13 +22,13 @@ proxy:
   - DOMAIN-SUFFIX,typora.io
   - DOMAIN-SUFFIX,nextjs.org
   - DOMAIN-SUFFIX,nuxt.com
-  - DOMAIN-SUFFIX,openstreetmap.org
   - GEOSITE,reddit
   - DOMAIN-SUFFIX,greasyfork.org
   - GEOSITE,medium
   - GEOSITE,twitter
   - GEOIP,twitter
-  - GEOSITE,github
+  - DOMAIN-SUFFIX,githubusercontent.com
+  - DOMAIN-SUFFIX,github.com
   - DOMAIN-SUFFIX,metacubex.one
   - GEOSITE,google
   - GEOIP,google

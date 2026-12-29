@@ -16,6 +16,13 @@ registerHooks({
   },
 });
 
-const { run } = await import("./runner");
+const { run, validateRules } = await import("./runner");
+
+try {
+  validateRules();
+} catch (error) {
+  console.error(error instanceof Error ? error.message : error);
+  process.exit(1);
+}
 
 await run();

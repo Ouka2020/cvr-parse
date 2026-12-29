@@ -45,17 +45,6 @@ export async function run(): Promise<void> {
     const geosite = loadGeositeGroups(rulePrefixes);
     validateGeoipGroups(rulePrefixes);
 
-    // 规则前缀必须唯一，出现重复直接终止执行
-    const seenRules = new Set<string>();
-    const duplicatedRules = PROXY_RULE_PREFIXES.filter((rule) => {
-      if (seenRules.has(rule)) return true;
-      seenRules.add(rule);
-      return false;
-    });
-    if (duplicatedRules.length > 0) {
-      throw new Error(`PROXY_RULE_PREFIXES 存在重复规则: ${duplicatedRules.join(", ")}`);
-    }
-
     const config = main(parse(readFileSync(CONFIG_FILE, "utf-8")), "PROXY");
     const rules = config.rules ?? [];
 
@@ -70,6 +59,43 @@ export async function run(): Promise<void> {
     console.log("done.");
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);
+  }
+}
+
+/**
+ * 校验规则清单：格式为 TYPE,payload、类型已知、前缀唯一 (含 reject 与 proxy 之间)
+ *
+ * 在 run 之前执行，不依赖数据源，规则有误时直接抛出
+ */
+export function validateRules(): void {
+  const validTypes = new Set<string>(Object.values(RULE_TYPES));
+  const seen = new Map<string, { group: string; rule: string }>();
+
+  for (const [group, rules] of [
+    ["reject", REJECT_RULE_PREFIXES],
+    ["proxy", PROXY_RULE_PREFIXES],
+  ] as const) {
+    for (const rule of rules) {
+      const parts = rule.split(",");
+      if (parts.length !== 2 || parts[0] === "" || parts[1] === "") {
+        throw new Error(`rules.yaml 中 ${group} 规则格式错误: "${rule}"`);
+      }
+
+      const [type] = parts;
+      if (!validTypes.has(type)) {
+        throw new Error(`rules.yaml 中 ${group} 规则类型未知: "${rule}"`);
+      }
+
+      // mihomo 对规则类型、分组名与域名均忽略大小写，按小写判重
+      const key = rule.toLowerCase();
+      const existing = seen.get(key);
+      if (existing !== undefined) {
+        throw new Error(
+          `rules.yaml 中规则重复 (${existing.group} 与 ${group}): "${existing.rule}" 与 "${rule}"`,
+        );
+      }
+      seen.set(key, { group, rule });
+    }
   }
 }
 
