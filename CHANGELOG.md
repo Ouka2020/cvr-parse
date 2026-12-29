@@ -1,3 +1,9 @@
+# [1.1.0](https://github.com/Ouka2020/cvr-parse/compare/v1.0.0...v1.1.0) (2026-12-29)
+
+### Features
+
+* 添加规则校验逻辑并更新 npmjs.com 域名 ([b7cdd18](https://github.com/Ouka2020/cvr-parse/commit/b7cdd18fc993c79d5137243f00feee8a6f9e6624))
+
 # 1.0.0 (2026-12-04)
 
 ### Features
